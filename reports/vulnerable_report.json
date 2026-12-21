@@ -1,0 +1,187 @@
+{
+  "generated": "2026-12-21T12:29:11",
+  "total": 16,
+  "summary": {
+    "HIGH": 9,
+    "MEDIUM": 5,
+    "LOW": 2
+  },
+  "findings": [
+    {
+      "rule_id": "PY006",
+      "title": "Hardcoded credential or secret",
+      "severity": "HIGH",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 11,
+      "code": "SECRET_KEY = \"super-secret-key-123\"",
+      "recommendation": "Load secrets from environment variables or a secret manager and rotate any exposed value."
+    },
+    {
+      "rule_id": "PY006",
+      "title": "Hardcoded credential or secret",
+      "severity": "HIGH",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 12,
+      "code": "ADMIN_PASSWORD = \"admin123\"",
+      "recommendation": "Load secrets from environment variables or a secret manager and rotate any exposed value."
+    },
+    {
+      "rule_id": "PY005",
+      "title": "SQL injection via string built query",
+      "severity": "HIGH",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "file": "target_app/vulnerable_app.py",
+      "line": 25,
+      "code": "self.conn.execute(",
+      "recommendation": "Use parameterized queries with placeholders and pass values separately."
+    },
+    {
+      "rule_id": "PY005",
+      "title": "SQL injection via string built query",
+      "severity": "HIGH",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "file": "target_app/vulnerable_app.py",
+      "line": 33,
+      "code": "return self.conn.execute(query).fetchone()",
+      "recommendation": "Use parameterized queries with placeholders and pass values separately."
+    },
+    {
+      "rule_id": "PY001",
+      "title": "Use of eval/exec on dynamic input",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "file": "target_app/vulnerable_app.py",
+      "line": 41,
+      "code": "return eval(expression)",
+      "recommendation": "Never evaluate user input. Use ast.literal_eval or a whitelist based expression parser."
+    },
+    {
+      "rule_id": "PY002",
+      "title": "Insecure deserialization",
+      "severity": "HIGH",
+      "cwe": "CWE-502",
+      "owasp": "A08:2021 Software and Data Integrity Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 45,
+      "code": "return pickle.loads(blob)",
+      "recommendation": "Use a data-only format such as JSON and validate the structure after parsing."
+    },
+    {
+      "rule_id": "PY003",
+      "title": "OS command injection risk",
+      "severity": "HIGH",
+      "cwe": "CWE-78",
+      "owasp": "A03:2021 Injection",
+      "file": "target_app/vulnerable_app.py",
+      "line": 54,
+      "code": "result = subprocess.run(f\"echo checking {host}\", shell=True, capture_output=True, text=True)",
+      "recommendation": "Pass arguments as a list with shell=False and validate input against a strict pattern."
+    },
+    {
+      "rule_id": "PY005",
+      "title": "SQL injection via string built query",
+      "severity": "HIGH",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "file": "target_app/vulnerable_app.py",
+      "line": 68,
+      "code": "store.conn.execute(f\"DELETE FROM users WHERE username = '{username}'\")",
+      "recommendation": "Use parameterized queries with placeholders and pass values separately."
+    },
+    {
+      "rule_id": "PY009",
+      "title": "TLS certificate verification disabled",
+      "severity": "HIGH",
+      "cwe": "CWE-295",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 80,
+      "code": "return ssl._create_unverified_context()",
+      "recommendation": "Use ssl.create_default_context() and keep certificate and hostname verification enabled."
+    },
+    {
+      "rule_id": "PY004",
+      "title": "Weak hash algorithm",
+      "severity": "MEDIUM",
+      "cwe": "CWE-328",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 24,
+      "code": "digest = hashlib.md5(password.encode()).hexdigest()",
+      "recommendation": "Hash passwords with PBKDF2, bcrypt or Argon2 and a unique salt. Use SHA-256 or stronger for integrity checks."
+    },
+    {
+      "rule_id": "PY004",
+      "title": "Weak hash algorithm",
+      "severity": "MEDIUM",
+      "cwe": "CWE-328",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 31,
+      "code": "digest = hashlib.md5(password.encode()).hexdigest()",
+      "recommendation": "Hash passwords with PBKDF2, bcrypt or Argon2 and a unique salt. Use SHA-256 or stronger for integrity checks."
+    },
+    {
+      "rule_id": "PY007",
+      "title": "Non-cryptographic random generator",
+      "severity": "MEDIUM",
+      "cwe": "CWE-338",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 37,
+      "code": "return \"\".join(random.choices(string.ascii_letters + string.digits, k=16))",
+      "recommendation": "Use the secrets module for tokens, passwords and any security sensitive value."
+    },
+    {
+      "rule_id": "PY012",
+      "title": "Possible path traversal in file access",
+      "severity": "MEDIUM",
+      "cwe": "CWE-22",
+      "owasp": "A01:2021 Broken Access Control",
+      "file": "target_app/vulnerable_app.py",
+      "line": 49,
+      "code": "with open(os.path.join(BASE_DIR, name)) as handle:",
+      "recommendation": "Resolve the final path and confirm it stays inside the allowed base directory before opening it."
+    },
+    {
+      "rule_id": "PY008",
+      "title": "Insecure temporary file creation",
+      "severity": "MEDIUM",
+      "cwe": "CWE-377",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "file": "target_app/vulnerable_app.py",
+      "line": 73,
+      "code": "path = tempfile.mktemp(suffix=\".txt\")",
+      "recommendation": "Use tempfile.NamedTemporaryFile or tempfile.mkstemp which create files atomically."
+    },
+    {
+      "rule_id": "PY010",
+      "title": "Bare or silent exception handler",
+      "severity": "LOW",
+      "cwe": "CWE-703",
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "file": "target_app/vulnerable_app.py",
+      "line": 61,
+      "code": "except:",
+      "recommendation": "Catch specific exceptions, handle them explicitly and log security relevant failures."
+    },
+    {
+      "rule_id": "PY011",
+      "title": "Assert used in application logic",
+      "severity": "LOW",
+      "cwe": "CWE-617",
+      "owasp": "A04:2021 Insecure Design",
+      "file": "target_app/vulnerable_app.py",
+      "line": 67,
+      "code": "assert requester_role == \"admin\"",
+      "recommendation": "Asserts are removed with python -O. Use explicit checks that raise exceptions for validation and authorization."
+    }
+  ]
+}

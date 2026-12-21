@@ -1,0 +1,16 @@
+name: secure-code-review
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python main.py demo
+      - run: python main.py scan target_app/secure_app.py --fail-on LOW
